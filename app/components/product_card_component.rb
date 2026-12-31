@@ -15,8 +15,6 @@ class ProductCardComponent < ViewComponent::Base
     @home_collection = home_collection
   end
 
-  attr_reader :product, :locale, :price, :additional_classes
-
   def main_image
     product.gallery.images.first
   end
@@ -24,4 +22,8 @@ class ProductCardComponent < ViewComponent::Base
   def display_price
     @display_price ||= price&.money
   end
+
+  private
+
+  attr_reader :product, :locale, :price, :additional_classes, :home_collection
 end

@@ -22,7 +22,6 @@ class UserPasswordsController < Devise::PasswordsController
 
   # Devise::PasswordsController allows for blank passwords.
   # Silly Devise::PasswordsController!
-  # Fixes spree/spree#2190.
   def update
     if params[:spree_user][:password].blank?
       self.resource = resource_class.new

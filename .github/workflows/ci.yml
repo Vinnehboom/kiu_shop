@@ -9,9 +9,11 @@ permissions:
 jobs:
   lint:
     name: lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -20,9 +22,12 @@ jobs:
       - name: Run RuboCop
         run: bundle exec rubocop
 
+      - name: Reject fixup commits
+        run: bin/no-fixups
+
   test:
     name: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:
       postgres:

@@ -21,7 +21,8 @@ drafting app. A comment is a model reflex. Suppress it.
    comment can still explain a non-obvious workaround or an invariant.
 3. Refer to no decision from code. No ticket id, no Decisions row, no
    review round, no finding number. State what will break, not which
-   ticket found it.
+   ticket found it. (`PotteryShop/NoDecisionReferencesInComments` fails
+   the build on this one.)
 4. Write no comment that points at a shared example or a contract module.
    Its own name and content already say what it covers.
 5. Read constructor state in a service object through a private
@@ -30,11 +31,8 @@ drafting app. A comment is a model reflex. Suppress it.
 7. Send the message. Do not branch on the class or the type of an object.
    This one matters more here than in the drafting app. Solidus is built
    on polymorphism, so a type check usually means a missed extension point.
-8. Squash every `fixup!` commit before you push.
-
-The drafting app fails its build on rules 3 and 8 with a custom cop and a
-`bin/no-fixups` script. This project has neither yet. Copy one across when
-its rule gets broken twice here.
+8. Squash every `fixup!` commit before you push. (`bin/no-fixups` fails
+   the build on this one.)
 
 A rule enters this list when a correction repeats. The `/coding-style`
 skill maintains it. This list mirrors the `Hot list` column in the Style
@@ -63,9 +61,10 @@ nothing blocks one.
 ```
 bundle exec rspec --exclude-pattern "system/**/*_spec.rb"
 bundle exec rubocop
+bin/no-fixups
 ```
 
-Both must be green before you push.
+These must be green before you push.
 
 **The system specs need a browser that this container does not have.**
 `spec/system` holds 144 examples. The 63 that run under `rack_test`
