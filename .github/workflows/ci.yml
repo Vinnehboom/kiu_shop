@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -19,6 +21,9 @@ jobs:
 
       - name: Run RuboCop
         run: bundle exec rubocop
+
+      - name: Reject fixup commits
+        run: bin/no-fixups
 
   test:
     name: test

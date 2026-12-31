@@ -1,0 +1,1 @@
+require_relative 'cop/pottery_shop/no_decision_references_in_comments'

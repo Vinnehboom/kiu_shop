@@ -1,3 +1,6 @@
+require:
+  - ./lib/rubocop/pottery_shop
+
 plugins:
   - rubocop-rails
   - rubocop-rspec
@@ -60,3 +63,14 @@ RSpec/ImplicitSubject:
   Enabled: false
 RSpec/ExampleLength:
   Max: 20
+
+PotteryShop/NoDecisionReferencesInComments:
+  Enabled: true
+  ForbiddenPatterns:
+    - '\b[A-Z]{1,2}-\d+\b'
+    - '(?<![\w&#])#\d+\b'
+    - '\bdecisions?\b'
+    - '\btickets?\b'
+    - '\breview round\b'
+    - '\bfinding \d+\b'
+    - '\bsupersed\w*\b'

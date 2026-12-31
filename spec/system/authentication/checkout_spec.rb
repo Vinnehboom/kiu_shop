@@ -101,7 +101,6 @@ RSpec.feature 'Checkout', :js, type: :system do
       expect(Spree::Order.first.user).to eq user
     end
 
-    # Regression test for #890
     scenario 'associate an incomplete guest order with user after successful password reset' do
       create(:user, email: 'email@person.com', password: 'password', password_confirmation: 'password')
       click_link 'Solidus hoodie'
